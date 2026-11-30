@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 3.36
+Stable tag: 3.37
 WC requires at least: 8.0
 WC tested up to: 11.3
 License: GPL v2 or later
@@ -184,6 +184,13 @@ Our support team is available via chat and email in English, Portuguese, and Spa
 4. Analytics — Marketing and sales connected in real time
 
 == Changelog ==
+
+= 3.37 =
+* The "MandrakeCRM API Connection Issue" notice no longer shows when the API works: an
+  email to an address that bounced before, or an order with no email, no longer counts as a
+  failure, and a successful send clears the notice. It now means 5 failures in a row.
+* "Lost your password" in My Account: when MandrakeCRM does not send the reset email, the
+  WooCommerce reset email goes out instead (before, the customer got no email).
 
 = 3.36 =
 * PHP 8.6: the classic checkout refresh no longer stops with an error when it receives a
@@ -480,6 +487,9 @@ Our support team is available via chat and email in English, Portuguese, and Spa
 * Initial release
 
 == Upgrade Notice ==
+
+= 3.37 =
+No more false "API Connection Issue" notices, and the WooCommerce reset email as a fallback.
 
 = 3.36 =
 PHP 8.6: the classic checkout refresh no longer stops with an error on a malformed form.

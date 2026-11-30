@@ -3,6 +3,13 @@
 All notable changes to the MandrakeCRM WooCommerce plugin. This file is generated from the
 `== Changelog ==` section of `readme.txt`, the one published on WordPress.org.
 
+## 3.37
+* The "MandrakeCRM API Connection Issue" notice no longer shows when the API works: an
+  email to an address that bounced before, or an order with no email, no longer counts as a
+  failure, and a successful send clears the notice. It now means 5 failures in a row.
+* "Lost your password" in My Account: when MandrakeCRM does not send the reset email, the
+  WooCommerce reset email goes out instead (before, the customer got no email).
+
 ## 3.36
 * PHP 8.6: the classic checkout refresh no longer stops with an error when it receives a
   malformed form, in the checkout checkboxes too (tested on PHP 8.6).

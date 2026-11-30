@@ -412,6 +412,14 @@ class MandrakeCRM_API_Client {
 		$result['success']    = true;
 		$result['suppressed'] = ! empty( $body['suppressed'] );
 
+		// 3.37: MandrakeCRM answered, so the connection works: the "API Connection Issue" notice counts
+		// failures in a row (MandrakeCRM_Emails::record_api_failure()), not every failure of the week, and
+		// it goes away by itself once the API answers again.
+		if ( false !== get_transient( 'mandrakecrm_email_failures' ) ) {
+			delete_transient( 'mandrakecrm_email_failures' );
+			delete_transient( 'mandrakecrm_show_api_failure_notice' );
+		}
+
 		return $result;
 	}
 }
